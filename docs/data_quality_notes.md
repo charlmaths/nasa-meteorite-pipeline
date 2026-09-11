@@ -112,8 +112,8 @@ for record in payload:
 
 **Goal:**
 
-1. flag records with no `year` key at all;
-2. bucket the rest by whether the year is after 1800.
+1. flag records with no `year` key at all (This is a good DQ check. Data is still parsed and not changed at all but we identify it);
+2. bucket the rest by whether the year is after 1800. (I'll probably create more groupings in the year section.)
 
 **Current logic:**
 
