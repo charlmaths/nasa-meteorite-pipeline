@@ -5,7 +5,6 @@ import json
 # defining file path:
 # Relative path:
 # file_path = "data/nasa-json-api/meteor_data.json"
-
 # absolute_path:
 file_path = r"/Users/gat-x131/Documents/GitHub/DE_Project/nasa-meteorite-pipeline/data/nasa-json-api/meteor_data.json"
 
@@ -90,12 +89,25 @@ def year_check(payload):
             # print(years[:4])
 
 
-    return f"Meteors without years: {no_year_list}\n\n Meteors recorded from >1800 \n\n{year_1800_2026}\n\n"
+    # return f"\n\nMeteors without years:\n\n{no_year_list}\n\nMeteors recorded from >1800:\n\n{year_1800_2026}\n\n"
+    return f"\nMeteors without 'years': {no_year_list}\n"
 
+
+# Mass check:
+def mass_check(payload):
+    '''
+    - Check if the mass is the right format
+    - Push the meteor with the incorrect mass format.
+    '''
+    incorrect_mass_format = []
+
+    for record in payload:
+
+
+    pass
 
 
 # Using 'with open' to use all the methods above, this will go into a main function later
-
 with open(file_path, "r") as f:
     data = json.load(f)
     # print(data[0]["year"])
@@ -109,13 +121,6 @@ with open(file_path, "r") as f:
     print(year_check(data))
 
 
-
-
-
-
-# # Mass check:
-# def mass_check(payload):
-#     pass
 
 # # Coordinate check:
 # def coord_check(payload):
