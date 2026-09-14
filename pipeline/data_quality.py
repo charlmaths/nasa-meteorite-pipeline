@@ -96,15 +96,16 @@ def year_check(payload):
 # Mass check:
 def mass_check(payload):
     '''
-    - Check if the mass is the right format
-    - Push the meteor with the incorrect mass format.
+    - Check if the mass is in the right format
+    - If incorrect, push the meteor with the incorrect mass format.
     '''
-    incorrect_mass_format = []
+    # incorrect_mass_format = []
 
     for record in payload:
+        print(record["mass"])
 
 
-    pass
+
 
 
 # Using 'with open' to use all the methods above, this will go into a main function later
@@ -118,7 +119,8 @@ with open(file_path, "r") as f:
     # method calls
 
     # print(null_check(data))
-    print(year_check(data))
+    # print(year_check(data))
+    print(mass_check(data))
 
 
 
