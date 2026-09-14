@@ -2,6 +2,26 @@ import json
 
 # Data quality script
 
+'''
+Potential improvement for DQ checks:
+
+- Generic checks:
+
+- null check
+- schema check
+- duplicate check
+- row_count check
+
+- Meteor specific checks:
+
+- year check
+- mass check
+- coordinate check
+
+The idea is to have a collection of data quality checks that can be used for 'any' dataset.
+
+'''
+
 # defining file path:
 # Relative path:
 # file_path = "data/nasa-json-api/meteor_data.json"
