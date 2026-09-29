@@ -1,4 +1,5 @@
 import json
+import re
 
 # Data quality script
 
@@ -116,13 +117,41 @@ def year_check(payload):
 # Mass check:
 def mass_check(payload):
     '''
-    - Check if the mass is in the right format
-    - If incorrect, push the meteor with the incorrect mass format.
+    - Check if the mass is in the right format i.e. not int or float in a string i.e. values [0-9]
+    - push the meteor with the incorrect mass format into a list.
     '''
-    # incorrect_mass_format = []
 
+    # Testing key/value pairs
+    # for record in payload:
+        # print(type(record['mass']))
+
+    no_mass = []
+    incorrect_mass_format = []
+
+    # mass variable check
     for record in payload:
-        print(record["mass"])
+        if "mass" not in record.keys():
+            # print(record["name"])
+            no_mass.append(record['name'])
+
+    # mass format check
+    for record in payload:
+        if "mass" not in record.keys():
+            continue
+        processed_var = record['mass'].strip()
+        print(processed_var)
+
+
+        # int_convert = int(record['mass'])
+        # if isinstance(int_convert,int) is not True:
+        #     incorrect_mass_format.append(record['name'])
+
+
+
+    # or isinstance(float(record['mass']),float) is not True:
+
+    # return f"\nList of meteories without mass: \n\n{no_mass}\n"
+    return f"\nIncorrect mass format: \n\n{incorrect_mass_format}\n"
 
 
 
@@ -140,6 +169,7 @@ with open(file_path, "r") as f:
 
     # print(null_check(data))
     # print(year_check(data))
+
     print(mass_check(data))
 
 
