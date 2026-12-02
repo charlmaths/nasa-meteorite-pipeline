@@ -125,42 +125,28 @@ def mass_check(payload):
     # for record in payload:
         # print(type(record['mass']))
 
-    no_mass = []
+    no_mass_variable = []
     incorrect_mass_format = []
 
-    # mass variable check
+    # This approach is one decision per record!
     for record in payload:
-        if "mass" not in record.keys():
-            # print(record["name"])
-            no_mass.append(record['name'])
+        # mass = record.keys() # brings the keys
+        mass = record.get("mass")
+        # print(f"mass: {mass}")
+        # print(type(mass))
 
-    # mass format check
-    # for record in payload:
-    #     if "mass" not in record.keys():
-    #         continue
-    #     processed_var = record['mass'].strip()
-    #     print(processed_var)
+        # if mass variable is missing, we can record it then we move onto the next stage
+        if mass is None:
+            no_mass_variable.append(record["name"])
+            continue
 
-
-    for record in payload:
+        # if format is wrong, append to the incorrect massformat list.
         try:
-            mass_format = float(record['mass']) # bringing the value from dict
-        except (TypeError,ValueError):
-            incorrect_mass_format.append(record['name'])
-        return mass_format
+            float(mass) # converting the mass value to float, if it fails, it will go to the except block
+        except(TypeError,ValueError): # not a bare except, we want to catch specific exeptions i.e. (TypeError,ValueError) Other errors such as: KeyError, IndexError, etc...
+            incorrect_mass_format.append(record["name"])
 
-        # incorrect_mass_format.append(record['name'])
-
-        # int_convert = int(record['mass'])
-        # if isinstance(int_convert,int) is not True:
-        #     incorrect_mass_format.append(record['name'])
-
-
-
-    # or isinstance(float(record['mass']),float) is not True:
-
-    # return f"\nList of meteories without mass: \n\n{no_mass}\n"
-    return f"\nIncorrect mass format: \n\n{incorrect_mass_format}\n"
+    return no_mass_variable, incorrect_mass_format
 
 
 
@@ -179,7 +165,11 @@ with open(file_path, "r") as f:
     # print(null_check(data))
     # print(year_check(data))
 
-    print(mass_check(data))
+    # Function call for mass check:
+    mass_check_results = mass_check(data)
+    print(f"\nMass variable missing: \n\n{mass_check_results[0]}, \n\nIncorrect mass format: \n\n{mass_check_results[1]}\n")
+
+
 
 
 
