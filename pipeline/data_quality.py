@@ -135,12 +135,21 @@ def mass_check(payload):
             no_mass.append(record['name'])
 
     # mass format check
-    for record in payload:
-        if "mass" not in record.keys():
-            continue
-        processed_var = record['mass'].strip()
-        print(processed_var)
+    # for record in payload:
+    #     if "mass" not in record.keys():
+    #         continue
+    #     processed_var = record['mass'].strip()
+    #     print(processed_var)
 
+
+    for record in payload:
+        try:
+            mass_format = float(record['mass']) # bringing the value from dict
+        except (TypeError,ValueError):
+            incorrect_mass_format.append(record['name'])
+        return mass_format
+
+        # incorrect_mass_format.append(record['name'])
 
         # int_convert = int(record['mass'])
         # if isinstance(int_convert,int) is not True:
