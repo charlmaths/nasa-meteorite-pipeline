@@ -12224,5 +12224,29 @@
     "reclat": "47.850000",
     "reclong": "34.766670",
     "geolocation": { "latitude": "string1", "longitude": "string2" }
+  },
+  {
+    "name": "Test_Meteor_3",
+    "id": "333333",
+    "nametype": "Valid",
+    "recclass": " ",
+    "mass": "-500",
+    "fall": "FeLL",
+    "year": "1905-01-01T00:00:00.000",
+    "reclat": "47.850000",
+    "reclong": "34.766670",
+    "geolocation": { "latitude": "string1", "longitude": "string2" }
+  },
+  {
+    "name": "Test_Meteor_4",
+    "id": "333333",
+    "nametype": "Valid",
+    "recclass": " ",
+    "mass": " ",
+    "fall": "FeLL",
+    "year": "1905-01-01T00:00:00.000",
+    "reclat": "47.850000",
+    "reclong": "34.766670",
+    "geolocation": { "latitude": "string1", "longitude": "string2" }
   }
 ]
