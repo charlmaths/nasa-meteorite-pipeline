@@ -18,6 +18,8 @@ into BigQuery?**.
 Records that fail should eventually be routed to a quarantine file rather than
 dropped silently, so nothing disappears without a trace. Trying to replicate a real production architecture, the checks are read-only and don't mutate the payload. Maybe I'll add like a warning or alert.
 
+(P.S. The raw JSON is transformed by adding test data so we can test DQ)
+
 ---
 
 ## 2. Data shape
@@ -54,7 +56,7 @@ Things worth noting:
 
 - One function per check. Each takes the full `payload` (list of dicts) and
   returns the records / names that failed.
-- Checks are **read-only** — they report, they don't mutate or filter. Filtering
+- Checks are **read-only** i.e. they report, they don't mutate or filter. Filtering
   and quarantine routing happen in one place after all checks run.
 - Iterate with `for record in payload:` rather than `while i < len(payload)` —
   no index bookkeeping, no `payload[i]["..."]` noise (see trials below).
@@ -157,9 +159,9 @@ for record in payload:
 absurdly large.
 
 - [ ] Missing key / null / blank
-- [ ] `float(mass)` fails → non-numeric
+- [ ] `float(mass)` fails non-numeric
 - [ ] `mass <= 0`
-- [ ] Decide on an upper sanity bound (largest known meteorite mass ~6×10⁷ g)
+- [ ] Decide on an upper sanity bound (largest known meteorite mass ~6×10⁷ g) - need to work on this.
 
 ---
 
