@@ -127,6 +127,8 @@ def mass_check(payload):
 
     no_mass_variable = []
     incorrect_mass_format = []
+    negative_mass = []
+    null_and_empty_values = []
 
     # This approach is one decision per record!
     for record in payload:
@@ -135,9 +137,18 @@ def mass_check(payload):
         # print(f"mass: {mass}")
         # print(type(mass))
 
+        # SPECIFIC GATES FIRST!! GENERAL GATES LAST!! - because of 'continue' we have to think of win conditions.
+
+
         # if mass variable is missing, we can record it then we move onto the next stage
         if mass is None:
-            no_mass_variable.append(record["name"])
+            no_mass_variable.append(record["name"]) # obtain dictionary value for the key "name" and append to the list.
+            continue
+
+        # If 0, empty, null, or nan
+        if mass is None or mass.strip() == "":
+            # print(mass)
+            null_and_empty_values.append(record["name"])
             continue
 
         # if format is wrong, append to the incorrect massformat list.
@@ -145,8 +156,24 @@ def mass_check(payload):
             float(mass) # converting the mass value to float, if it fails, it will go to the except block
         except(TypeError,ValueError): # not a bare except, we want to catch specific exeptions i.e. (TypeError,ValueError) Other errors such as: KeyError, IndexError, etc...
             incorrect_mass_format.append(record["name"])
+            continue
 
-    return no_mass_variable, incorrect_mass_format
+        # check if negative values
+        # try:
+        #     float(mass) < 0
+        # except(TypeError,ValueError):
+        #     negative_mass.append(record["name"])
+        #     continue
+
+        if float(mass) <= 0:
+            # print(mass)
+            negative_mass.append(record["name"])
+            continue
+
+
+
+
+    return no_mass_variable, incorrect_mass_format, negative_mass, null_and_empty_values
 
 
 
@@ -166,8 +193,8 @@ with open(file_path, "r") as f:
     # print(year_check(data))
 
     # Function call for mass check:
-    mass_check_results = mass_check(data)
-    print(f"\nMass variable missing: \n\n{mass_check_results[0]}, \n\nIncorrect mass format: \n\n{mass_check_results[1]}\n")
+    mass_check_results = mass_check(data) # unfold return values into the variables
+    print(f"\nMass variable missing: \n\n{mass_check_results[0]}, \n\nIncorrect mass format: \n\n{mass_check_results[1]}, \n\nNegative mass: \n\n{mass_check_results[2]}, \n\nNull or Empty mass values: \n\n{mass_check_results[3]}\n")
 
 
 
